@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=ProjectManagementDB;User=sa;Password=DevPassword123!;TrustServerCertificate=True
+      - ConnectionStrings__Redis=redis:6379
+      - Jwt__Key=DevSuperSecretKeyForAuthenticationOfMinimumLength32
+      - Jwt__Issuer=ProjectManagementAPI
+      - Jwt__Audience=ProjectManagementAPI
+    volumes:
+      - ./src:/app/src:ro
+    ports:
+      - "5000:8080"
+      - "5001:8081"
+
+  sqlserver:
+    environment:
+      - MSSQL_SA_PASSWORD=DevPassword123!
+    ports:
+      - "14330:1433"
+    volumes:
+      - sqlserver_dev_data:/var/opt/mssql
+
+  redis:
+    ports:
+      - "63790:6379"
+    volumes:
+      - redis_dev_data:/data
+
+volumes:
+  sqlserver_dev_data:
+  redis_dev_data:
